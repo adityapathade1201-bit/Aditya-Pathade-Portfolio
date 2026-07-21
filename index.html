@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Pathade | Portfolio Workspace</title>
+    
+    <meta property="og:title" content="Aditya Pathade | Portfolio Workspace">
+    <meta property="og:description" content="B.Tech IT Student at MITAOE Pune. Building Data Science, Web, and Applied Engineering projects.">
+    <meta property="og:image" content="assets/profile.jpg">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/profile.jpg" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <div id="loading-screen">
+        <div class="loader-logo">ADITYA PATHADE</div>
+        <div class="loader-bar-bg">
+            <div id="loader-bar" class="loader-bar-fill"></div>
+        </div>
+        <div id="loader-percent" class="loader-counter">0%</div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR CERTIFICATE ZOOM -->
+    <div id="cert-lightbox-modal" class="lightbox-overlay" onclick="closeLightbox()">
+        <div class="lightbox-content-box" onclick="event.stopPropagation()">
+            <button class="lightbox-close-btn" onclick="closeLightbox()">×</button>
+            <img id="lightbox-zoom-img" src="" alt="Certificate Zoom View">
+        </div>
+    </div>
+
+    <header class="os-header" id="os-navbar">
+        <div class="header-logo-left" onclick="switchStage('hero')">Aditya Pathade</div>
+        
+        <div class="true-dynamic-island">
+            <div class="island-icon-left">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M 6 11 A 6 6 0 0 1 18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M 9 11 A 3 3 0 0 1 15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M 11.5 11 L 11.5 19 L 13.5 17 L 15.5 20.5 L 17 19.5 L 15 16 L 18 16 Z" fill="currentColor"/>
+                </svg>
+            </div>
+            
+            <div class="island-links-center">
+                <span class="island-nav-item active-view" id="tab-hero" onclick="switchStage('hero')">Work</span>
+                <span class="island-nav-item" id="tab-about" onclick="switchStage('about')">About</span>
+                <span class="island-nav-item" id="tab-contact" onclick="switchStage('contact')">Contact</span>
+            </div>
+            
+            <div class="island-icon-right">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8" stroke="rgba(255, 255, 255, 0.18)" stroke-width="2.5"/>
+                    <circle id="scroll-progress-circle" class="progress-ring-circle" cx="12" cy="12" r="8" 
+                            stroke="#38bdf8" stroke-width="2.5" 
+                            stroke-dasharray="50.265" stroke-dashoffset="50.265" 
+                            stroke-linecap="round" transform="rotate(-90 12 12)"/>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="header-clock-right" id="live-clock">11:16 AM</div>
+    </header>
+
+    <div class="viewport-stage active-stage" id="stage-hero">
+        
+        <section class="workspace-hero">
+            <canvas id="three-hero-canvas"></canvas>
+
+            <h1 class="hero-intro">Aditya Pathade.<br><span>Designing through a different lens.</span></h1>
+            <div class="typing-sub-text" id="typing-text"></div>
+
+            <div class="hero-cta-group">
+                <a href="#projects-anchor" onclick="scrollToProjects()" class="cta-btn-primary">Explore Featured Projects</a>
+                <a href="assets/resume.pdf" download="Aditya_Pathade_Resume.pdf" class="cta-btn-secondary">📄 Download Resume</a>
+            </div>
+
+            <!-- FEATURED STATS STRIP -->
+            <div class="stats-strip-container">
+                <div class="stat-box"><strong>16+</strong><span>Verified Credentials</span></div>
+                <div class="stat-box"><strong>4+</strong><span>Technical Projects</span></div>
+                <div class="stat-box"><strong>B.Tech</strong><span>IT @ MITAOE Pune</span></div>
+                <div class="stat-box"><strong>Open</strong><span>To Internships</span></div>
+            </div>
+
+            <div class="scroll-down-indicator">
+                <span>SCROLL DOWN</span>
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 16l-6-6h12z"/></svg>
+            </div>
+        </section>
+
+        <main class="work-container" id="projects-anchor">
+            
+            <h2 class="section-separator-title">SELECTED TECHNICAL PROJECTS</h2>
+
+            <!-- PROJECT 1 -->
+            <div class="case-showcase-card">
+                <div class="case-meta-box">
+                    <span class="case-label-idx">Project // Design Thinking</span>
+                    <h2 class="case-main-title">Library & Chemistry Lab Management</h2>
+                    
+                    <div class="project-breakdown-box">
+                        <p><strong>🎯 Problem:</strong> Chemistry lab tasks, experiment schedules, and student attendance were being tracked manually on paper registers.</p>
+                        <p><strong>💡 Solution:</strong> Built a digital web app using Design Thinking methodology to digitize lab experiment assignments, attendance logging, and course resources.</p>
+                        <p><strong>📊 Outcome:</strong> Successfully streamlined chemistry lab task monitoring for college coursework with zero paper dependency.</p>
+                    </div>
+
+                    <div class="case-pill-wrap">
+                        <span class="case-tag-pill">🌐 HTML5 / CSS3</span>
+                        <span class="case-tag-pill">⚡ JavaScript</span>
+                        <span class="case-tag-pill">🎨 UI/UX Design</span>
+                    </div>
+
+                    <div class="btn-group-row">
+                        <a href="assets/library_management.html" target="_blank" class="case-action-btn">↗ Live Website</a>
+                        <a href="https://github.com/adityapathade1201-bit/NewCodingBot.git" target="_blank" class="case-action-btn secondary">🐙 GitHub Repo</a>
+                    </div>
+                </div>
+                <div class="case-frame-display">
+                    <div class="skewed-ui-canvas">
+                        <iframe src="assets/library_management.html" style="width:100%; height:100%; border:none;" title="Library Management Preview"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="case-showcase-card">
+                <div class="case-meta-box">
+                    <span class="case-label-idx">Project // Full Stack Web</span>
+                    <h2 class="case-main-title">Campus4D Wayfinding System</h2>
+                    
+                    <div class="project-breakdown-box">
+                        <p><strong>🎯 Problem:</strong> First-year students and visitors at MITAOE often struggle to locate specific classrooms, labs, and faculty cabins in multi-floor campus buildings.</p>
+                        <p><strong>💡 Solution:</strong> Developed an interactive 3D campus mapping web application featuring indoor route navigation, route planning, and real-time location sharing.</p>
+                        <p><strong>📊 Outcome:</strong> Reduced campus route navigation time for new students with an interactive 3D visual campus map.</p>
+                    </div>
+
+                    <div class="case-pill-wrap">
+                        <span class="case-tag-pill">🌐 Next.js / React</span>
+                        <span class="case-tag-pill">📐 Three.js 3D</span>
+                        <span class="case-tag-pill">📍 Indoor Mapping</span>
+                    </div>
+
+                    <div class="btn-group-row">
+                        <a href="https://campus4-d.vercel.app/login" target="_blank" class="case-action-btn">↗ Launch Live App</a>
+                        <a href="https://github.com/adityapathade1201-bit/NewCodingBot.git" target="_blank" class="case-action-btn secondary">🐙 GitHub Repo</a>
+                    </div>
+                </div>
+                <div class="case-frame-display" style="background: linear-gradient(135deg, #070e1a 0%, #10192e 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2.5rem; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(56, 189, 248, 0.12); display: flex; justify-content: center; align-items: center; margin-bottom: 1.2rem; color: var(--accent-cyan);">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-white);">Campus4D Live Platform</h3>
+                    <p style="color: var(--text-slate); font-size: 0.88rem; margin-bottom: 1.8rem; max-width: 280px; line-height: 1.5;">3D interactive indoor navigation and campus mapping engine hosted on Vercel.</p>
+                    <a href="https://campus4-d.vercel.app/login" target="_blank" class="case-action-btn" style="background: var(--accent-cyan); color: var(--bg-black); font-weight: 700; border-color: var(--accent-cyan);">Open Live Web App ↗</a>
+                </div>
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="case-showcase-card">
+                <div class="case-meta-box">
+                    <span class="case-label-idx">Project // Applied Mechanics</span>
+                    <h2 class="case-main-title">Warren Truss Bridge Model</h2>
+                    
+                    <div class="project-breakdown-box">
+                        <p><strong>🎯 Problem:</strong> Designing a lightweight physical bridge model with a 40 cm span that maximizes vertical load bearing capacity.</p>
+                        <p><strong>💡 Solution:</strong> Built a physical Warren Truss structure using popsicle sticks and PVA adhesive. Calculated theoretical internal joint forces using the Method of Joints and Method of Sections.</p>
+                        <p><strong>📊 Outcome:</strong> Physical model successfully supported up to 15 kg vertical load before structural deflection.</p>
+                    </div>
+
+                    <div class="case-pill-wrap">
+                        <span class="case-tag-pill">⚙️ Applied Mechanics</span>
+                        <span class="case-tag-pill">📐 Truss Analysis</span>
+                        <span class="case-tag-pill">🧪 Load Testing (15 kg)</span>
+                    </div>
+                </div>
+                <div class="case-frame-display">
+                    <div class="skewed-ui-canvas">
+                        <img src="assets/truss_bridge.jpg" alt="Truss Bridge" class="cert-img-placeholder" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="fallback-txt" style="display:none;">[ Drop truss_bridge.jpg Here ]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 4 -->
+            <div class="case-showcase-card">
+                <div class="case-meta-box">
+                    <span class="case-label-idx">Project // Applied Mechanics</span>
+                    <h2 class="case-main-title">Projectile Trajectory Cannon</h2>
+                    
+                    <div class="project-breakdown-box">
+                        <p><strong>🎯 Problem:</strong> Verifying parabolic trajectory physics equations and impulse mechanics theories through physical experimentation.</p>
+                        <p><strong>💡 Solution:</strong> Designed and constructed a practical cannon mechanism from repurposed materials to measure launch angles, initial velocity, and impact distances.</p>
+                        <p><strong>📊 Outcome:</strong> Verified theoretical parabolic equations against practical landing distance measurements within a 5% margin of error.</p>
+                    </div>
+
+                    <div class="case-pill-wrap">
+                        <span class="case-tag-pill">🎯 Physics Kinematics</span>
+                        <span class="case-tag-pill">🛠️ Prototyping</span>
+                        <span class="case-tag-pill">⚙️ Applied Mechanics</span>
+                    </div>
+                </div>
+                <div class="case-frame-display">
+                    <div class="skewed-ui-canvas">
+                        <img src="assets/projectile_cannon.jpg" alt="Projectile Cannon" class="cert-img-placeholder" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="fallback-txt" style="display:none;">[ Drop projectile_cannon.jpg Here ]</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-separator-title">VERIFIED CREDENTIALS & SIMULATIONS</h2>
+
+            <div class="filter-tabs-row">
+                <button class="filter-btn active-filter" onclick="filterCerts('all', this)">All Credentials (16)</button>
+                <button class="filter-btn" onclick="filterCerts('corporate', this)">Corporate Simulations</button>
+                <button class="filter-btn" onclick="filterCerts('cisco', this)">Cisco & Technical</button>
+                <button class="filter-btn" onclick="filterCerts('ai', this)">Anthropic & AI</button>
+            </div>
+
+            <div id="certifications-list-wrapper">
+                
+                <!-- 01. JPMORGAN CHASE -->
+                <div class="case-showcase-card cert-card-node corporate">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">Corporate Simulation | JPMorgan Chase & Co.</span>
+                        <h2 class="case-main-title">Software Engineering Job Simulation</h2>
+                        <p class="case-paragraph">
+                            Completed JPMorgan's virtual software engineering simulation: set up repository structures, configured Kafka messaging integration, and built REST API endpoints with H2 database.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">☕ Java</span>
+                            <span class="case-tag-pill">⚡ Kafka</span>
+                            <span class="case-tag-pill">🛢️ H2 Database</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/jpmorgan_forage.jpg" alt="JPMorgan Chase" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop JPMorgan Forage Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02. BRITISH AIRWAYS -->
+                <div class="case-showcase-card cert-card-node corporate">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">Corporate Simulation | British Airways</span>
+                        <h2 class="case-main-title">Data Science Job Simulation</h2>
+                        <p class="case-paragraph">
+                            Completed British Airways data science simulation, building predictive models to analyze customer purchasing behavior and flight lounge metrics.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">🐍 Python</span>
+                            <span class="case-tag-pill">📊 Predictive Models</span>
+                            <span class="case-tag-pill">📈 Data Science</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/british_airways_forage.jpg" alt="British Airways" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop British Airways Forage Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03. DELOITTE -->
+                <div class="case-showcase-card cert-card-node corporate">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">Corporate Simulation | Deloitte</span>
+                        <h2 class="case-main-title">Technology Job Simulation</h2>
+                        <p class="case-paragraph">
+                            Completed Deloitte's technology simulation, working through software development lifecycle concepts and practical engineering tasks.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">💻 Tech Architecture</span>
+                            <span class="case-tag-pill">🛠️ Coding Modules</span>
+                            <span class="case-tag-pill">Software Engineering</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/deloitte_forage.jpg" alt="Deloitte" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Deloitte Forage Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04. MASTERCARD -->
+                <div class="case-showcase-card cert-card-node corporate">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">Corporate Simulation | Mastercard</span>
+                        <h2 class="case-main-title">Cybersecurity Job Simulation</h2>
+                        <p class="case-paragraph">
+                            Completed Mastercard's cybersecurity simulation, identifying organizational network vulnerabilities and modeling phishing email simulations.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Threat Analytics</span>
+                            <span class="case-tag-pill">Phishing Simulation</span>
+                            <span class="case-tag-pill">Cyber Defense</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/mastercard_forage.jpg" alt="Mastercard" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Mastercard Forage Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 05. CISCO PYTHON ESSENTIALS 1 -->
+                <div class="case-showcase-card cert-card-node cisco">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">05 | Cisco Networking Academy</span>
+                        <h2 class="case-main-title">Python Essentials 1</h2>
+                        <p class="case-paragraph">
+                            Completed Cisco's Python Essentials course via OpenEDG Python Institute, learning core syntax, debugging, and basic object-oriented programming (Score: 91.80/100).
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Python 3</span>
+                            <span class="case-tag-pill">Debugging</span>
+                            <span class="case-tag-pill">OOP Basics</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/python_ess1.jpg" alt="Python Essentials 1" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Python Essentials 1 Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 06. CISCO PYTHON ESSENTIALS 2 -->
+                <div class="case-showcase-card cert-card-node cisco">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">06 | Cisco Networking Academy</span>
+                        <h2 class="case-main-title">Python Essentials 2</h2>
+                        <p class="case-paragraph">
+                            Advanced Python certification covering multi-module packages, inheritance, and exception handling (Score: 96.85/100).
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Advanced Python</span>
+                            <span class="case-tag-pill">Multi-Module</span>
+                            <span class="case-tag-pill">PCAP Path</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/python_ess2.jpg" alt="Python Essentials 2" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Python Essentials 2 Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 07. CISCO INTRODUCTION TO MODERN AI -->
+                <div class="case-showcase-card cert-card-node ai cisco">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">07 | Cisco Networking Academy</span>
+                        <h2 class="case-main-title">Introduction to Modern AI</h2>
+                        <p class="case-paragraph">
+                            Explored machine learning foundations, conversational LLM workflows, prompt structures, and web scraping techniques.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">LLM Frameworks</span>
+                            <span class="case-tag-pill">Prompt Engineering</span>
+                            <span class="case-tag-pill">Page Scraping</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/modern_ai1.jpg" alt="Modern AI" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Modern AI Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 08. ANTHROPIC CLAUDE 101 -->
+                <div class="case-showcase-card cert-card-node ai">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">08 | Anthropic Systems</span>
+                        <h2 class="case-main-title">Claude 101 Certification</h2>
+                        <p class="case-paragraph">
+                            Completed training on Claude AI features, prompt optimization strategies, and system parameter guidelines.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Claude AI</span>
+                            <span class="case-tag-pill">Anthropic Ecosystem</span>
+                            <span class="case-tag-pill">Prompting</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/claude101.jpg" alt="Claude 101" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Claude 101 Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 09. AI FLUENCY: FOUNDATIONS -->
+                <div class="case-showcase-card cert-card-node ai">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">09 | Anthropic Matrix</span>
+                        <h2 class="case-main-title">AI Fluency: Framework & Foundations</h2>
+                        <p class="case-paragraph">
+                            Completed generative AI framework training in collaboration with academic partners.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">AI Frameworks</span>
+                            <span class="case-tag-pill">Core Foundations</span>
+                            <span class="case-tag-pill">Generative Tech</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/ai_fluency_foundations.jpg" alt="AI Foundations" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Foundations Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. AI FLUENCY FOR STUDENTS -->
+                <div class="case-showcase-card cert-card-node ai">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">10 | Anthropic Academic Path</span>
+                        <h2 class="case-main-title">AI Fluency for Students</h2>
+                        <p class="case-paragraph">
+                            Learned applied prompt engineering techniques tailored for academic research and productivity.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Academic AI</span>
+                            <span class="case-tag-pill">Productivity</span>
+                            <span class="case-tag-pill">Prompt Design</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/ai_students.jpg" alt="AI for Students" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop AI Students Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. AI FLUENCY FOR NONPROFITS -->
+                <div class="case-showcase-card cert-card-node ai">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">11 | Anthropic Partner Track</span>
+                        <h2 class="case-main-title">AI Fluency for Nonprofits</h2>
+                        <p class="case-paragraph">
+                            Studied automated data cleaning, unstructured file organization, and workflow optimization using AI.
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Automation</span>
+                            <span class="case-tag-pill">Data Organization</span>
+                            <span class="case-tag-pill">Resource Tech</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/ai_nonprofits.jpg" alt="AI Nonprofits" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop AI Nonprofits Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. CISCO DATA ANALYTICS ESSENTIALS -->
+                <div class="case-showcase-card cert-card-node cisco">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">12 | Cisco Networking Academy</span>
+                        <h2 class="case-main-title">Data Analytics Essentials</h2>
+                        <p class="case-paragraph">
+                            Completed statistical dataset parsing and data visualization modules certified via MITAOE (Score: 96.54/100).
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Data Analytics</span>
+                            <span class="case-tag-pill">Visualization</span>
+                            <span class="case-tag-pill">Statistical Models</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/data_analytics_ess.jpg" alt="Data Analytics" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Data Analytics Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. CISCO APPLY AI: ANALYZE CUSTOMER REVIEWS -->
+                <div class="case-showcase-card cert-card-node ai cisco">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">13 | Cisco Assessment Path</span>
+                        <h2 class="case-main-title">Apply AI: Analyze Customer Reviews</h2>
+                        <p class="case-paragraph">
+                            Implemented natural language processing techniques to classify customer review sentiments (Score: 96.25/100).
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">NLP</span>
+                            <span class="case-tag-pill">Sentiment Analytics</span>
+                            <span class="case-tag-pill">Applied AI</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/analyze_reviews.jpg" alt="Analyze Customer Reviews" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop NLP Review Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. CISCO INTRODUCTION TO MODERN AI (SCORED) -->
+                <div class="case-showcase-card cert-card-node ai cisco">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">14 | Cisco Assessment Track</span>
+                        <h2 class="case-main-title">Introduction to Modern AI (Scored Validation)</h2>
+                        <p class="case-paragraph">
+                            Completed evaluation on neural networks, machine learning training loops, and AI system design (Score: 96.54/100).
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Machine Learning</span>
+                            <span class="case-tag-pill">Neural Basics</span>
+                            <span class="case-tag-pill">AI Scored</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/modern_ai_scored.jpg" alt="Modern AI Scored" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop Scored AI Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. CISCO JAVASCRIPT ESSENTIALS 2 -->
+                <div class="case-showcase-card cert-card-node cisco">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">15 | Cisco & OpenEDG JS Institute</span>
+                        <h2 class="case-main-title">JavaScript Essentials 2</h2>
+                        <p class="case-paragraph">
+                            Mastered asynchronous JavaScript, object-oriented prototypes, closures, and JSON array handling (Score: 93.22/100).
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Async JS</span>
+                            <span class="case-tag-pill">JSON Arrays</span>
+                            <span class="case-tag-pill">Prototypes</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/js_ess2.jpg" alt="JS Essentials 2" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop JS Essentials 2 Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16. CISCO JAVASCRIPT ESSENTIALS 1 -->
+                <div class="case-showcase-card cert-card-node cisco">
+                    <div class="case-meta-box">
+                        <span class="case-label-idx">16 | Cisco & OpenEDG JS Institute</span>
+                        <h2 class="case-main-title">JavaScript Essentials 1</h2>
+                        <p class="case-paragraph">
+                            Completed web scripting fundamentals covering control flow structures, conditional logic, and functions (Score: 51.87/100).
+                        </p>
+                        <div class="case-pill-wrap">
+                            <span class="case-tag-pill">Control Flow</span>
+                            <span class="case-tag-pill">Basic Scripting</span>
+                            <span class="case-tag-pill">Functions</span>
+                        </div>
+                    </div>
+                    <div class="case-frame-display">
+                        <div class="skewed-ui-canvas">
+                            <img src="assets/js_ess1.jpg" alt="JS Essentials 1" class="cert-img-placeholder zoomable-cert" onclick="openLightbox(this.src)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="fallback-txt" style="display:none;">[ Drop JS Essentials 1 Image ]</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <div class="viewport-stage" id="stage-about">
+        
+        <div class="about-me-container">
+            <span class="section-tag-sub">GET TO KNOW ME</span>
+            <h2 class="section-separator-title" style="text-align: left; margin: 0.5rem 0 4rem 0;">About Me</h2>
+
+            <div class="about-main-grid">
+                
+                <div class="profile-card-sidebar">
+                    <div class="profile-avatar-frame">
+                        <img src="assets/profile.jpg" alt="Aditya Pathade" class="profile-avatar-img" onerror="this.style.display='none';">
+                    </div>
+                    
+                    <div class="availability-badge">
+                        <span class="green-dot"></span> Available for Internships
+                    </div>
+
+                    <div class="social-links-row">
+                        <a href="https://github.com/adityapathade1201-bit" target="_blank" class="social-icon-btn" title="GitHub">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.39-1.305.705-1.605-2.67-.305-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.305-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.875.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.405.345.75 1.02.75 2.07 0 1.5-.015 2.7-.015 3.075 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/aditya-pathade-b27b3b387" target="_blank" class="social-icon-btn" title="LinkedIn">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="mailto:adityapathade1201@gmail.com" class="social-icon-btn" title="Email">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.036l-9.518 7.713-9.518-7.713zm5.694 6.888l1.824 1.48 1.824-1.48 5.694 7.112h-15.036l5.694-7.112zm8.201-1.176l4.623-3.746v9.458l-4.623-5.712z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bio-content-area">
+                    <h1>Aditya Pathade —</h1>
+                    <div class="bio-sub-title">IT Student @ MITAOE · Python & Software Developer</div>
+                    
+                    <p class="bio-paragraph">
+                        Hi! I'm Aditya, a B.Tech Information Technology student at MIT Academy of Engineering, Alandi, Pune. I am passionate about software engineering, data analysis, and building practical web applications.
+                    </p>
+                    <p class="bio-paragraph">
+                        I focus on hands-on learning — whether it's processing datasets with NumPy & Pandas, building full-stack web tools, or exploring AI workflow integration.
+                    </p>
+
+                    <div class="info-details-card">
+                        <div class="info-item"><strong>Name:</strong> Aditya Pathade</div>
+                        <div class="info-item"><strong>Location:</strong> Pune, Maharashtra, India</div>
+                        <div class="info-item"><strong>Degree:</strong> B.Tech – Information Technology</div>
+                        <div class="info-item"><strong>College:</strong> MITAOE, Alandi, Pune</div>
+                        <div class="info-item"><strong>Email:</strong> adityapathade1201@gmail.com</div>
+                        <div class="info-item"><strong>Languages:</strong> Python, C, SQL, HTML/CSS</div>
+                        <div class="info-item"><strong>Interests:</strong> Web Dev, Data Science, AI/ML</div>
+                        <div class="info-item"><strong>Available for:</strong> Internships & Project Collaboration</div>
+                    </div>
+
+                    <div class="bento-extra-grid">
+                        <div class="bento-feature-card">
+                            <div class="bento-card-title">⚡ Currently Learning</div>
+                            <div class="bento-card-text">
+                                Data Science analytics workflows using NumPy & Pandas, along with LLM prompt tuning techniques.
+                            </div>
+                        </div>
+
+                        <div class="bento-feature-card">
+                            <div class="bento-card-title">🏆 Highlights</div>
+                            <div class="bento-card-text">
+                                Global Pre-Finalist at International Youth Math Challenge (IYMC) & Presenter at Pune University National Math Day.
+                            </div>
+                        </div>
+
+                        <div class="bento-feature-card">
+                            <div class="bento-card-title">🏎️ Interests</div>
+                            <div class="bento-card-text">
+                                Automotive Aesthetics (BMW M5, RE GT 650), Strategic FPS Gaming, and Hindi playlists on YouTube Music.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REPLACED PERCENTAGE RINGS WITH CATEGORIZED TECH STACK BADGES -->
+                    <div class="skills-section-wrapper">
+                        <div class="skills-heading-tag">TECH STACK & SKILLS</div>
+
+                        <div class="tech-stack-category-grid">
+                            
+                            <div class="tech-category-card">
+                                <h3>Languages</h3>
+                                <div class="tech-badges-wrap">
+                                    <span class="tech-badge">✓ Python</span>
+                                    <span class="tech-badge">✓ C Programming</span>
+                                    <span class="tech-badge">✓ SQL</span>
+                                </div>
+                            </div>
+
+                            <div class="tech-category-card">
+                                <h3>Frontend & Web</h3>
+                                <div class="tech-badges-wrap">
+                                    <span class="tech-badge">✓ HTML5</span>
+                                    <span class="tech-badge">✓ CSS3</span>
+                                    <span class="tech-badge">✓ JavaScript</span>
+                                </div>
+                            </div>
+
+                            <div class="tech-category-card">
+                                <h3>Tools & Platforms</h3>
+                                <div class="tech-badges-wrap">
+                                    <span class="tech-badge">✓ Git</span>
+                                    <span class="tech-badge">✓ GitHub</span>
+                                    <span class="tech-badge">✓ VS Code</span>
+                                    <span class="tech-badge">✓ Canva</span>
+                                </div>
+                            </div>
+
+                            <div class="tech-category-card">
+                                <h3>Core Concepts</h3>
+                                <div class="tech-badges-wrap">
+                                    <span class="tech-badge">✓ Data Structures</span>
+                                    <span class="tech-badge">✓ Data Analysis (NumPy/Pandas)</span>
+                                    <span class="tech-badge">✓ AI Prompting</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="resume-container">
+            <span class="section-tag-sub">MY PROFESSIONAL PROFILE</span>
+            <h2 class="section-separator-title" style="text-align: left; margin: 0.5rem 0 3rem 0;">Resume</h2>
+
+            <div class="download-resume-banner">
+                <div class="download-text-side">
+                    <h3>📄 Download My Resume</h3>
+                    <p>Get a complete overview of my education, skills, certifications, and projects in a single PDF.</p>
+                </div>
+                <a href="assets/resume.pdf" download="Aditya_Pathade_Resume.pdf" class="download-action-btn">
+                    📥 Download Resume
+                </a>
+            </div>
+
+            <div class="resume-columns-grid">
+                <div>
+                    <div class="resume-col-title">🎓 EDUCATION & TIMELINE</div>
+
+                    <div class="timeline-card-node">
+                        <div class="timeline-degree-title">B.Tech – Information Technology</div>
+                        <div class="timeline-institution">MITAOE, Alandi, Pune</div>
+                        <div class="timeline-duration">Sept 2025 – Present</div>
+                        <div class="timeline-description">
+                            B.Tech IT student with foundational knowledge of Python, C programming, and SQL. Actively involved in tech clubs, hackathons, and lab projects.
+                        </div>
+                    </div>
+
+                    <div class="timeline-card-node">
+                        <div class="timeline-degree-title">HSC – Science (PCM)</div>
+                        <div class="timeline-institution">Chaitanya's International School</div>
+                        <div class="timeline-duration">2023 – 2025</div>
+                        <div class="timeline-description">
+                            Scored 64.98% in board exams. Developed core interest in computer programming and technology.
+                        </div>
+                    </div>
+
+                    <div class="timeline-card-node">
+                        <div class="timeline-degree-title">SSC</div>
+                        <div class="timeline-institution">Bharat High School Jeur</div>
+                        <div class="timeline-duration">2022 – 2023</div>
+                        <div class="timeline-description">
+                            Scored 88.40% in board exams. Consistently ranked among top academic scorers.
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="resume-col-title">🌟 CERTIFICATIONS & SKILLS</div>
+
+                    <div class="timeline-card-node">
+                        <div class="timeline-degree-title">Python Essential 1 & 2 — Cisco</div>
+                        <div class="timeline-institution">Cisco Networking Academy</div>
+                        <div class="timeline-duration">2024</div>
+                        <div class="timeline-description">
+                            Mastered Python fundamentals and intermediate OOP concepts through hands-on coding challenges.
+                        </div>
+                    </div>
+
+                    <div class="timeline-card-node">
+                        <div class="timeline-degree-title">AI Fundamentals — NASSCOM</div>
+                        <div class="timeline-institution">NASSCOM FutureSkills Prime</div>
+                        <div class="timeline-duration">2024</div>
+                        <div class="timeline-description">
+                            Explored practical AI applications and gained industry-relevant skills aligned with IT standards.
+                        </div>
+                    </div>
+
+                    <div class="timeline-card-node">
+                        <div class="timeline-degree-title">Data Visualization — IBM SkillBuild</div>
+                        <div class="timeline-institution">IBM SkillBuild Platform</div>
+                        <div class="timeline-duration">2024</div>
+                        <div class="timeline-description">
+                            Learned data storytelling and visualization techniques using modern tools and datasets.
+                        </div>
+                    </div>
+
+                    <div class="tools-tech-box">
+                        <div class="resume-col-title" style="margin-bottom: 1.5rem;">🛠️ TOOLS & TECHNOLOGIES</div>
+                        
+                        <div class="tools-tech-item">
+                            <strong>Languages:</strong>
+                            Python · C · HTML · CSS · SQL
+                        </div>
+
+                        <div class="tools-tech-item">
+                            <strong>Tools:</strong>
+                            VS Code · Git · GitHub · Canva · MS Office
+                        </div>
+
+                        <div class="tools-tech-item">
+                            <strong>Soft Skills:</strong>
+                            Teamwork · Problem Solving · Communication · Time Management
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="viewport-stage" id="stage-contact">
+        <div class="contact-me-container">
+            <h1 class="contact-title-header">Contact Me</h1>
+            <div style="width: 50px; height: 3px; background: var(--accent-cyan); border-radius: 2px; margin-bottom: 1.5rem;"></div>
+
+            <div class="live-status-pill-banner">
+                <span>📍 Pune, Maharashtra, India</span>
+                <span>•</span>
+                <span>IST Time: <strong id="contact-local-time" style="color:var(--accent-cyan);">--:--</strong></span>
+                <span>•</span>
+                <span style="color:var(--accent-green);">⚡ Usually responds in 2 hours</span>
+            </div>
+
+            <div class="contact-grid-layout">
+                
+                <div class="contact-info-side">
+                    <h2>Get In Touch 👋</h2>
+                    <p class="contact-info-intro">
+                        I'm open to internship opportunities, tech project collaborations, or friendly conversations about software and data science. Feel free to reach out!
+                    </p>
+
+                    <div class="quick-actions-row">
+                        <button class="quick-action-btn" onclick="copyEmailToClipboard()">
+                            📋 Copy Email
+                        </button>
+                        <button type="button" class="quick-action-btn" onclick="openWhatsApp()" style="border-color:#10b981; color:#10b981; background:rgba(16,185,129,0.1);">
+                            💬 Chat on WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="contact-card-box">
+                        <div class="contact-card-icon-circle">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                        </div>
+                        <div class="contact-card-meta">
+                            <label>EMAIL</label>
+                            <a href="mailto:adityapathade1201@gmail.com">adityapathade1201@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card-box">
+                        <div class="contact-card-icon-circle">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div class="contact-card-meta">
+                            <label>LOCATION</label>
+                            <span>Pune, Maharashtra, India</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-card-box">
+                        <div class="contact-card-icon-circle">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.39-1.305.705-1.605-2.67-.305-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.305-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.875.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.405.345.75 1.02.75 2.07 0 1.5-.015 2.7-.015 3.075 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </div>
+                        <div class="contact-card-meta">
+                            <label>GITHUB</label>
+                            <a href="https://github.com/adityapathade1201-bit" target="_blank">github.com/adityapathade1201-bit</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card-box">
+                        <div class="contact-card-icon-circle">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </div>
+                        <div class="contact-card-meta">
+                            <label>LINKEDIN</label>
+                            <a href="https://www.linkedin.com/in/aditya-pathade-b27b3b387" target="_blank">linkedin.com/in/aditya-pathade</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-panel">
+                    <form id="portfolio-contact-form" onsubmit="handleContactSubmit(event)">
+                        <div class="form-row-two-col">
+                            <div class="form-field-group">
+                                <label>YOUR NAME</label>
+                                <input type="text" id="sender-name" class="form-input-node" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-field-group">
+                                <label>YOUR EMAIL</label>
+                                <input type="email" id="sender-email" class="form-input-node" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field-group">
+                            <label>SUBJECT</label>
+                            <input type="text" id="sender-subject" class="form-input-node" placeholder="Internship Opportunity / Collaboration / Just saying hi!" required>
+                        </div>
+
+                        <div class="form-field-group">
+                            <label>MESSAGE</label>
+                            <textarea id="sender-message" class="form-textarea-node" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit-btn">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                            Send Message
+                        </button>
+
+                        <div id="contact-success-msg" class="form-success-alert">
+                            🚀 Preparing message in your default email application...
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="faq-accordion-section">
+                <span class="section-tag-sub">FREQUENTLY ASKED QUESTIONS</span>
+                <h2 class="section-separator-title" style="text-align: left; margin: 0.5rem 0 3rem 0;">Recruiter Q&A</h2>
+
+                <div class="faq-item-card">
+                    <button class="faq-question-btn" onclick="toggleFaq(this)">
+                        <span>Are you available for summer internships?</span>
+                        <span style="color:var(--accent-cyan);">+</span>
+                    </button>
+                    <div class="faq-answer-content">
+                        Yes! I am actively looking for software engineering, data science, or web development internship roles. I am enrolled in the B.Tech IT candidate track (2025–2029) at MITAOE Pune.
+                    </div>
+                </div>
+
+                <div class="faq-item-card">
+                    <button class="faq-question-btn" onclick="toggleFaq(this)">
+                        <span>What is your core technical stack?</span>
+                        <span style="color:var(--accent-cyan);">+</span>
+                    </button>
+                    <div class="faq-answer-content">
+                        My primary languages are Python and C, alongside SQL, HTML5/CSS3, and JavaScript. I also work with data libraries like NumPy & Pandas, plus foundational machine learning/LLM prompt engineering tools.
+                    </div>
+                </div>
+
+                <div class="faq-item-card">
+                    <button class="faq-question-btn" onclick="toggleFaq(this)">
+                        <span>Are you open to remote or on-site roles?</span>
+                        <span style="color:var(--accent-cyan);">+</span>
+                    </button>
+                    <div class="faq-answer-content">
+                        I am open to both remote internships and on-site/hybrid opportunities located in or near Pune, Maharashtra.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast-alert" class="toast-notification">
+        📋 Email copied to clipboard!
+    </div>
+
+    <footer>
+        <div class="footer-grid-layout">
+            <div class="footer-col-node">
+                <h5>PAGES</h5>
+                <ul>
+                    <li><a href="#" onclick="switchStage('hero')">Home</a></li>
+                    <li><a href="#" onclick="switchStage('about')">About Me</a></li>
+                    <li><a href="#" onclick="switchStage('contact')">Contact Me</a></li>
+                </ul>
+            </div>
+            <div class="footer-col-node">
+                <h5>CONNECT</h5>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/aditya-pathade-b27b3b387" target="_blank">LinkedIn</a></li>
+                    <li><a href="https://github.com/adityapathade1201-bit" target="_blank">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base-bar">
+            <span>© 2026 Aditya Pathade. All rights reserved.</span>
+            <span>OS-Inspired Bento Engineering Workspace.</span>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
